@@ -268,7 +268,8 @@
 	function _updateTextarea() {
 		var p = this.editor.find("span.wcte-placeholder");
 		if (p[0] && this.editor.text().length) p.remove(); 
-		var current = this.editor.html().replace(/&nbsp;/g," ");
+		var current = this.editor.html().replace(/&nbsp;/g," ")
+			.replace(/<(p|div)>(?:\s|<br\s*\/?>)*<\/\1>/gi, "");
 		this.textarea.val(current);
 		if (this.showCharCount) this.updateCharCount();
 		return this;
